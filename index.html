@@ -1,36 +1,171 @@
 <html>
 <body>
 <pre>
-===== Array_Binary_tee.c (fixed) =====
+===== malloc.c =====
 
-#include&lt;stdio.h&gt;
-int main(){
-int n;
-printf("Enter number of nodes:");
-scanf("%d",&amp;n);
-int tree[n];
-printf("Enter Node Values:");
-for(int i = 0;i&lt;n;i++){
-scanf("%d",&amp;tree[i]);
-}
-printf("\n Binary Tree Representation");
-for(int i = 0; i&lt;n;i++){
-printf("\n Node = %d",tree[i]);
-if(2*i+1 &lt; n)
-printf("\n Left Child = %d",tree[2*i+1]);
-else
-printf("\n Left Child = NULL");
-if(2*i+2&lt;n)
-printf("\n Right Child = %d",tree[2*i+2]);
-else
-printf("\n Right Child = NULL");
-printf("\n");
-}
-return 0;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int *ptr;
+    int size, i;
+
+    printf("Enter size: ");
+    scanf("%d", &amp;size);
+
+    ptr = (int *)malloc(size * sizeof(int));
+
+    if (ptr == NULL) {
+        printf("Memory not allocated\n");
+        return 1;
+    }
+
+    printf("Memory allocated successfully\n");
+
+    for (i = 0; i &lt; size; i++) {
+        ptr[i] = i + 1;
+    }
+
+    printf("Elements of array are:\n");
+    for (i = 0; i &lt; size; i++) {
+        printf("%d\n", ptr[i]);
+    }
+
+    free(ptr);
+    return 0;
 }
 
 
-===== binnaryLinkedList.c (fixed) =====
+===== calloc.c =====
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int *ptr;
+    int size, i;
+
+    printf("Enter size: ");
+    scanf("%d", &amp;size);
+
+    ptr = (int *)calloc(size, sizeof(int));
+
+    if (ptr == NULL) {
+        printf("Memory not allocated\n");
+        return 1;
+    }
+
+    printf("Memory allocated successfully\n");
+
+    printf("Values after calloc (all zero):\n");
+    for (i = 0; i &lt; size; i++) {
+        printf("%d\n", ptr[i]);
+    }
+
+    for (i = 0; i &lt; size; i++) {
+        ptr[i] = i + 1;
+    }
+
+    printf("Values after storing elements:\n");
+    for (i = 0; i &lt; size; i++) {
+        printf("%d\n", ptr[i]);
+    }
+
+    free(ptr);
+    return 0;
+}
+
+
+===== realloc.c =====
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int *ptr, *temp;
+    int size = 5, i;
+
+    ptr = (int *)calloc(size, sizeof(int));
+
+    if (ptr == NULL) {
+        printf("Memory not allocated\n");
+        return 1;
+    }
+
+    for (i = 0; i &lt; size; i++) {
+        ptr[i] = i + 1;
+    }
+
+    printf("Elements before realloc:\n");
+    for (i = 0; i &lt; size; i++) {
+        printf("%d ", ptr[i]);
+    }
+
+    size = 10;
+    temp = (int *)realloc(ptr, size * sizeof(int));
+
+    if (temp == NULL) {
+        printf("\nMemory reallocation failed\n");
+        free(ptr);
+        return 1;
+    }
+
+    ptr = temp;
+
+    for (i = 5; i &lt; size; i++) {
+        ptr[i] = i + 1;
+    }
+
+    printf("\nElements after realloc:\n");
+    for (i = 0; i &lt; size; i++) {
+        printf("%d ", ptr[i]);
+    }
+    printf("\n");
+
+    free(ptr);
+    return 0;
+}
+
+
+===== binary_tree_array.c =====
+
+#include &lt;stdio.h&gt;
+
+int main() {
+    int n, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &amp;n);
+
+    int tree[n];
+
+    printf("Enter node values: ");
+    for (i = 0; i &lt; n; i++) {
+        scanf("%d", &amp;tree[i]);
+    }
+
+    printf("\nBinary Tree Representation\n");
+    for (i = 0; i &lt; n; i++) {
+        printf("\nNode = %d", tree[i]);
+
+        if (2 * i + 1 &lt; n)
+            printf("\nLeft Child = %d", tree[2 * i + 1]);
+        else
+            printf("\nLeft Child = NULL");
+
+        if (2 * i + 2 &lt; n)
+            printf("\nRight Child = %d", tree[2 * i + 2]);
+        else
+            printf("\nRight Child = NULL");
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+===== binary_tree_linked_list.c =====
 
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
@@ -44,9 +179,9 @@ struct Node {
 int main() {
     struct Node *root, *left, *right;
 
-    root = malloc(sizeof(struct Node));
-    left = malloc(sizeof(struct Node));
-    right = malloc(sizeof(struct Node));
+    root = (struct Node *)malloc(sizeof(struct Node));
+    left = (struct Node *)malloc(sizeof(struct Node));
+    right = (struct Node *)malloc(sizeof(struct Node));
 
     printf("Enter root value: ");
     scanf("%d", &amp;root-&gt;data);
@@ -79,187 +214,439 @@ int main() {
 }
 
 
-===== trie_1.c (fixed) =====
+===== trie_menu.c =====
 
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
+
 #define SIZE 26
-struct TrieNode{
-struct TrieNode *children[SIZE];   
-int isEndOfWord;};
-struct TrieNode *createNode(){ 
-struct TrieNode *newNode; 
-int i;  
-newNode = (struct TrieNode *)malloc(sizeof(struct TrieNode));    
-newNode-&gt;isEndOfWord = 0; 
-for(i = 0; i &lt; SIZE; i++)       
-newNode-&gt;children[i] = NULL;    
-return newNode;}
-void insert(struct TrieNode *root, char word[]){ 
-struct TrieNode *current = root;   
-int index, i;
-for(i = 0; word[i] != '\0'; i++){    
-index = word[i] - 'a';      
-if(current-&gt;children[index] == NULL){      
-current-&gt;children[index] = createNode();       
-}     
-current = current-&gt;children[index];    
-}    
-current-&gt;isEndOfWord = 1;}
-void display(struct TrieNode *root, char word[], int level){  
-int i;
-if(root == NULL)      
-return;  
-if(root-&gt;isEndOfWord){    
-word[level] = '\0';        
-printf("%s\n", word);    
-} 
-for(i = 0; i &lt; SIZE; i++){    
-if(root-&gt;children[i] != NULL){ 
-word[level] = i + 'a';           
-display(root-&gt;children[i], word, level + 1);        
-}}}
-void freeTrie(struct TrieNode *root){
-int i;
-if(root == NULL)
-return;
-for(i = 0; i &lt; SIZE; i++)
-freeTrie(root-&gt;children[i]);
-free(root);}
-int main(){   
-struct TrieNode *root;  
-char word[20];   
-char displayWord[20];
-int n, i;   
-root = createNode();
-printf("Enter number of words: "); 
-scanf("%d", &amp;n);    
-printf("Enter words (lowercase only):\n"); 
-for(i = 0; i &lt; n; i++){ 
-scanf("%s", word);       
-insert(root, word);}
-printf("\nWords stored in Trie are:\n"); 
-display(root, displayWord, 0); 
-freeTrie(root);
-return 0;
+
+struct TrieNode {
+    struct TrieNode *children[SIZE];
+    int isEnd;
+};
+
+struct TrieNode *createNode() {
+    struct TrieNode *node;
+    int i;
+
+    node = (struct TrieNode *)malloc(sizeof(struct TrieNode));
+    node-&gt;isEnd = 0;
+    for (i = 0; i &lt; SIZE; i++) {
+        node-&gt;children[i] = NULL;
+    }
+    return node;
+}
+
+void insert(struct TrieNode *root, char word[]) {
+    struct TrieNode *current = root;
+    int i, index;
+
+    for (i = 0; word[i] != '\0'; i++) {
+        index = word[i] - 'a';
+        if (current-&gt;children[index] == NULL) {
+            current-&gt;children[index] = createNode();
+        }
+        current = current-&gt;children[index];
+    }
+    current-&gt;isEnd = 1;
+}
+
+int search(struct TrieNode *root, char word[]) {
+    struct TrieNode *current = root;
+    int i, index;
+
+    for (i = 0; word[i] != '\0'; i++) {
+        index = word[i] - 'a';
+        if (current-&gt;children[index] == NULL) {
+            return 0;
+        }
+        current = current-&gt;children[index];
+    }
+    return current-&gt;isEnd;
+}
+
+void display(struct TrieNode *root, char word[], int level) {
+    int i;
+
+    if (root-&gt;isEnd) {
+        word[level] = '\0';
+        printf("%s\n", word);
+    }
+
+    for (i = 0; i &lt; SIZE; i++) {
+        if (root-&gt;children[i] != NULL) {
+            word[level] = i + 'a';
+            display(root-&gt;children[i], word, level + 1);
+        }
+    }
+}
+
+int main() {
+    struct TrieNode *root = createNode();
+    char word[50], temp[50];
+    int choice;
+
+    do {
+        printf("\n--- Trie Menu ---\n");
+        printf("1. Insert\n");
+        printf("2. Search\n");
+        printf("3. Display all words\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &amp;choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter word (lowercase only): ");
+                scanf("%s", word);
+                insert(root, word);
+                printf("Word inserted\n");
+                break;
+            case 2:
+                printf("Enter word to search: ");
+                scanf("%s", word);
+                if (search(root, word))
+                    printf("Word found\n");
+                else
+                    printf("Word not found\n");
+                break;
+            case 3:
+                printf("Words in Trie:\n");
+                display(root, temp, 0);
+                break;
+            case 4:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (choice != 4);
+
+    return 0;
 }
 
 
-===== malloc_1.c (fixed) =====
+===== fractional_knapsack.c =====
 
-#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-int main(){
-int *ptr;
-int size;
-printf("Enter Size:");
-scanf("%d",&amp;size);
-ptr = (int*)malloc(size *sizeof(int));
-if(ptr == NULL){
-printf("Memory Not Allocated\n");
-}
-else{
-printf("Memory allocated successfully\n");
-for(int j =0 ; j&lt;size; j++){
-ptr[j] = j+1;
-}
-printf("Elements of Array are:\n");
-for(int k = 0; k&lt;size ; k++){
-printf("%d\n", ptr[k]);
-}
-free(ptr);
-}
-return 0;
-}
+#include &lt;stdio.h&gt;
 
+int main() {
+    int n, i, j;
+    float weight[20], value[20], ratio[20];
+    float capacity, total = 0, temp;
 
-===== calloc_1.c (fixed) =====
+    printf("Enter number of items: ");
+    scanf("%d", &amp;n);
 
-#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-int main(){
-int *ptr;
-int size = 5;
-ptr = (int*)calloc(size,sizeof(int));
-if(ptr == NULL){
-printf("Memory Not Allocated\n");
-return 1;
-}
-else{
-printf("Memory allocated successfully\n");
-for(int j =0 ; j&lt;size; j++){
-ptr[j] = j+1;
-}
-printf("Elements of Array are:\n");
-for(int k = 0; k&lt;size ; k++){
-printf("%d\n", ptr[k]);
-}   
-}
-printf("\n");
-size = 10;
-int *temp = realloc(ptr,size * sizeof(int));
-if(temp == NULL){
-printf("Memory Reallocation failed");
-free(ptr);
-}
-else{
-ptr = temp;
-printf("Memory successfully reallocated");
-for(int j = 5;j&lt;size;j++){
-ptr[j] = j+1;
-}
-for(int k = 0;k&lt;size; k++){
-printf("%d",ptr[k]);
-}
-free(ptr);
-}
-return 0;
+    for (i = 0; i &lt; n; i++) {
+        printf("Enter weight and value of item %d: ", i + 1);
+        scanf("%f %f", &amp;weight[i], &amp;value[i]);
+        ratio[i] = value[i] / weight[i];
+    }
+
+    printf("Enter capacity of knapsack: ");
+    scanf("%f", &amp;capacity);
+
+    /* sort items by value/weight ratio (highest first) */
+    for (i = 0; i &lt; n - 1; i++) {
+        for (j = 0; j &lt; n - i - 1; j++) {
+            if (ratio[j] &lt; ratio[j + 1]) {
+                temp = ratio[j];
+                ratio[j] = ratio[j + 1];
+                ratio[j + 1] = temp;
+
+                temp = weight[j];
+                weight[j] = weight[j + 1];
+                weight[j + 1] = temp;
+
+                temp = value[j];
+                value[j] = value[j + 1];
+                value[j + 1] = temp;
+            }
+        }
+    }
+
+    for (i = 0; i &lt; n &amp;&amp; capacity &gt; 0; i++) {
+        if (weight[i] &lt;= capacity) {
+            total = total + value[i];
+            capacity = capacity - weight[i];
+        } else {
+            total = total + ratio[i] * capacity;
+            capacity = 0;
+        }
+    }
+
+    printf("Maximum value in knapsack = %.2f\n", total);
+
+    return 0;
 }
 
 
-===== realloc_1.c (fixed) =====
+===== dfs.c =====
 
-#include&lt;stdio.h&gt;
-#include&lt;stdlib.h&gt;
-int main(){
-int *ptr;
-int size = 5;
-ptr = (int*)calloc(size,sizeof(int));
-if(ptr == NULL){
-printf("Memory Not Allocated\n");
-return 1;
+#include &lt;stdio.h&gt;
+
+int graph[20][20];
+int visited[20];
+int n;
+
+void dfs(int v) {
+    int i;
+
+    printf("%d ", v);
+    visited[v] = 1;
+
+    for (i = 0; i &lt; n; i++) {
+        if (graph[v][i] == 1 &amp;&amp; visited[i] == 0) {
+            dfs(i);
+        }
+    }
 }
-else{
-printf("Memory allocated successfully\n");
-for(int j =0 ; j&lt;size; j++){
-ptr[j] = j+1;
+
+int main() {
+    int i, j, start;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &amp;n);
+
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n; j++) {
+            scanf("%d", &amp;graph[i][j]);
+        }
+        visited[i] = 0;
+    }
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &amp;start);
+
+    printf("DFS traversal: ");
+    dfs(start);
+    printf("\n");
+
+    return 0;
 }
-printf("Elements of Array are:\n");
-for(int k = 0; k&lt;size ; k++){
-printf("%d\n", ptr[k]);
-}   
+
+
+===== bfs.c =====
+
+#include &lt;stdio.h&gt;
+
+int main() {
+    int graph[20][20], visited[20], queue[20];
+    int n, i, j, start, front = 0, rear = 0, v;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &amp;n);
+
+    printf("Enter adjacency matrix:\n");
+    for (i = 0; i &lt; n; i++) {
+        for (j = 0; j &lt; n; j++) {
+            scanf("%d", &amp;graph[i][j]);
+        }
+        visited[i] = 0;
+    }
+
+    printf("Enter starting vertex: ");
+    scanf("%d", &amp;start);
+
+    queue[rear] = start;
+    rear++;
+    visited[start] = 1;
+
+    printf("BFS traversal: ");
+    while (front &lt; rear) {
+        v = queue[front];
+        front++;
+        printf("%d ", v);
+
+        for (i = 0; i &lt; n; i++) {
+            if (graph[v][i] == 1 &amp;&amp; visited[i] == 0) {
+                queue[rear] = i;
+                rear++;
+                visited[i] = 1;
+            }
+        }
+    }
+    printf("\n");
+
+    return 0;
 }
-printf("\n");
-size = 10;
-int *temp = realloc(ptr,size * sizeof(int));
-if(temp == NULL){
-printf("Memory Reallocation failed");
-free(ptr);
+
+
+===== prime_numbers.c =====
+
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+/* Sieve of Eratosthenes */
+int main() {
+    int low, high, i, j;
+    int *isPrime;
+
+    printf("Enter two integers (low high): ");
+    scanf("%d %d", &amp;low, &amp;high);
+
+    if (low &lt; 2)
+        low = 2;
+
+    isPrime = (int *)malloc((high + 1) * sizeof(int));
+
+    for (i = 0; i &lt;= high; i++) {
+        isPrime[i] = 1;
+    }
+
+    for (i = 2; i * i &lt;= high; i++) {
+        if (isPrime[i] == 1) {
+            for (j = i * i; j &lt;= high; j = j + i) {
+                isPrime[j] = 0;
+            }
+        }
+    }
+
+    printf("Prime numbers between %d and %d:\n", low, high);
+    for (i = low; i &lt;= high; i++) {
+        if (isPrime[i] == 1) {
+            printf("%d ", i);
+        }
+    }
+    printf("\n");
+
+    free(isPrime);
+    return 0;
 }
-else{
-ptr = temp;
-printf("Memory successfully reallocated");
-for(int j = 5;j&lt;size;j++){
-ptr[j] = j+1;
+
+
+===== combinations.c =====
+
+#include &lt;stdio.h&gt;
+
+long long factorial(int x) {
+    long long f = 1;
+    int i;
+
+    for (i = 2; i &lt;= x; i++) {
+        f = f * i;
+    }
+    return f;
 }
-for(int k = 0;k&lt;size; k++){
-printf(" %d ",ptr[k]);
+
+int main() {
+    int n, r;
+    long long result;
+
+    printf("Enter n and r: ");
+    scanf("%d %d", &amp;n, &amp;r);
+
+    if (r &gt; n || n &gt; 20) {
+        printf("Invalid input (r must be &lt;= n and n &lt;= 20)\n");
+        return 1;
+    }
+
+    /* nCr = n! / (r! * (n - r)!) */
+    result = factorial(n) / (factorial(r) * factorial(n - r));
+
+    printf("Number of ways = %lld\n", result);
+
+    return 0;
 }
-free(ptr);
+
+
+===== matrix_operations.c =====
+
+#include &lt;stdio.h&gt;
+
+void readMatrix(int m[10][10], int r, int c) {
+    int i, j;
+
+    for (i = 0; i &lt; r; i++) {
+        for (j = 0; j &lt; c; j++) {
+            scanf("%d", &amp;m[i][j]);
+        }
+    }
 }
-printf("\n");
-return 0;
+
+void printMatrix(int m[10][10], int r, int c) {
+    int i, j;
+
+    for (i = 0; i &lt; r; i++) {
+        for (j = 0; j &lt; c; j++) {
+            printf("%d\t", m[i][j]);
+        }
+        printf("\n");
+    }
 }
+
+int main() {
+    int a[10][10], b[10][10], res[10][10];
+    int r1, c1, r2, c2;
+    int i, j, k, choice;
+
+    printf("Enter rows and columns of first matrix: ");
+    scanf("%d %d", &amp;r1, &amp;c1);
+    printf("Enter elements of first matrix:\n");
+    readMatrix(a, r1, c1);
+
+    printf("Enter rows and columns of second matrix: ");
+    scanf("%d %d", &amp;r2, &amp;c2);
+    printf("Enter elements of second matrix:\n");
+    readMatrix(b, r2, c2);
+
+    do {
+        printf("\n--- Matrix Menu ---\n");
+        printf("1. Addition\n");
+        printf("2. Subtraction\n");
+        printf("3. Multiplication\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &amp;choice);
+
+        switch (choice) {
+            case 1:
+            case 2:
+                if (r1 != r2 || c1 != c2) {
+                    printf("Matrices must have the same size\n");
+                    break;
+                }
+                for (i = 0; i &lt; r1; i++) {
+                    for (j = 0; j &lt; c1; j++) {
+                        if (choice == 1)
+                            res[i][j] = a[i][j] + b[i][j];
+                        else
+                            res[i][j] = a[i][j] - b[i][j];
+                    }
+                }
+                printf("Result:\n");
+                printMatrix(res, r1, c1);
+                break;
+            case 3:
+                if (c1 != r2) {
+                    printf("Columns of first must equal rows of second\n");
+                    break;
+                }
+                for (i = 0; i &lt; r1; i++) {
+                    for (j = 0; j &lt; c2; j++) {
+                        res[i][j] = 0;
+                        for (k = 0; k &lt; c1; k++) {
+                            res[i][j] = res[i][j] + a[i][k] * b[k][j];
+                        }
+                    }
+                }
+                printf("Result:\n");
+                printMatrix(res, r1, c2);
+                break;
+            case 4:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}
+
 
 </pre>
 </body>

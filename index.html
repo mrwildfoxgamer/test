@@ -554,24 +554,54 @@ int main() {
 
 
 ===== matrix_operations.c =====
+#include <stdio.h>
 
-#include &lt;stdio.h&gt;
+#define MAX 10
 
-void readMatrix(int m[10][10], int r, int c) {
-    int i, j;
-
-    for (i = 0; i &lt; r; i++) {
-        for (j = 0; j &lt; c; j++) {
-            scanf("%d", &amp;m[i][j]);
-        }
-    }
+void clearInput() {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
 }
 
-void printMatrix(int m[10][10], int r, int c) {
+int readInt(int *x) {
+    if (scanf("%d", x) != 1) {
+        clearInput();
+        return 0;
+    }
+    return 1;
+}
+
+int readSize(int *r, int *c) {
+    if (scanf("%d %d", r, c) != 2) {
+        clearInput();
+        return 0;
+    }
+    if (*r < 1 || *r > MAX || *c < 1 || *c > MAX) {
+        printf("Rows and columns must be between 1 and %d\n", MAX);
+        return 0;
+    }
+    return 1;
+}
+
+int readMatrix(int m[MAX][MAX], int r, int c) {
     int i, j;
 
-    for (i = 0; i &lt; r; i++) {
-        for (j = 0; j &lt; c; j++) {
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < c; j++) {
+            if (!readInt(&m[i][j])) {
+                printf("Invalid element\n");
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+void printMatrix(int m[MAX][MAX], int r, int c) {
+    int i, j;
+
+    for (i = 0; i < r; i++) {
+        for (j = 0; j < c; j++) {
             printf("%d\t", m[i][j]);
         }
         printf("\n");
@@ -579,19 +609,23 @@ void printMatrix(int m[10][10], int r, int c) {
 }
 
 int main() {
-    int a[10][10], b[10][10], res[10][10];
+    int a[MAX][MAX], b[MAX][MAX], res[MAX][MAX];
     int r1, c1, r2, c2;
-    int i, j, k, choice;
+    int i, j, k, choice = 0;
 
     printf("Enter rows and columns of first matrix: ");
-    scanf("%d %d", &amp;r1, &amp;c1);
+    if (!readSize(&r1, &c1))
+        return 1;
     printf("Enter elements of first matrix:\n");
-    readMatrix(a, r1, c1);
+    if (!readMatrix(a, r1, c1))
+        return 1;
 
     printf("Enter rows and columns of second matrix: ");
-    scanf("%d %d", &amp;r2, &amp;c2);
+    if (!readSize(&r2, &c2))
+        return 1;
     printf("Enter elements of second matrix:\n");
-    readMatrix(b, r2, c2);
+    if (!readMatrix(b, r2, c2))
+        return 1;
 
     do {
         printf("\n--- Matrix Menu ---\n");
@@ -600,7 +634,12 @@ int main() {
         printf("3. Multiplication\n");
         printf("4. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &amp;choice);
+
+        if (!readInt(&choice)) {
+            printf("Invalid choice\n");
+            choice = 0;
+            continue;
+        }
 
         switch (choice) {
             case 1:
@@ -609,8 +648,8 @@ int main() {
                     printf("Matrices must have the same size\n");
                     break;
                 }
-                for (i = 0; i &lt; r1; i++) {
-                    for (j = 0; j &lt; c1; j++) {
+                for (i = 0; i < r1; i++) {
+                    for (j = 0; j < c1; j++) {
                         if (choice == 1)
                             res[i][j] = a[i][j] + b[i][j];
                         else
@@ -625,11 +664,11 @@ int main() {
                     printf("Columns of first must equal rows of second\n");
                     break;
                 }
-                for (i = 0; i &lt; r1; i++) {
-                    for (j = 0; j &lt; c2; j++) {
+                for (i = 0; i < r1; i++) {
+                    for (j = 0; j < c2; j++) {
                         res[i][j] = 0;
-                        for (k = 0; k &lt; c1; k++) {
-                            res[i][j] = res[i][j] + a[i][k] * b[k][j];
+                        for (k = 0; k < c1; k++) {
+                            res[i][j] += a[i][k] * b[k][j];
                         }
                     }
                 }
@@ -646,8 +685,6 @@ int main() {
 
     return 0;
 }
-
-
 ===== pattern_occurrence.c =====
 
 #include &lt;stdio.h&gt;
